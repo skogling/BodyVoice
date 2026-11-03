@@ -187,7 +187,7 @@ fi
 
 # 远程标签：存在但 Release 缺失时继续补发，其余情况直接结束
 REMOTE_TAG_SHA=""
-REMOTE_TAG_LINES=$(git "${PROXY_ARGS[@]}" ls-remote --tags origin "refs/tags/v$VERSION" 2>/dev/null || true)
+REMOTE_TAG_LINES=$(git "${PROXY_ARGS[@]}" ls-remote --tags origin 2>/dev/null | awk -v ref="refs/tags/v$VERSION" '$2 == ref || $2 == ref "^{}"' || true)
 if [ -n "$REMOTE_TAG_LINES" ]; then
     REMOTE_TAG_SHA=$(printf '%s\n' "$REMOTE_TAG_LINES" | awk '$2 ~ /\^\{\}$/ {print $1}' | head -n1)
     if [ -z "$REMOTE_TAG_SHA" ]; then
