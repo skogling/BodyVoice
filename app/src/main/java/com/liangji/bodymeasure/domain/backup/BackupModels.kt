@@ -59,6 +59,12 @@ sealed interface BackupExportResult {
     data class Failure(val message: String) : BackupExportResult
 }
 
+sealed interface BackupBuildResult {
+    data class Success(val text: String, val summary: BackupSummary) : BackupBuildResult
+
+    data class Failure(val message: String) : BackupBuildResult
+}
+
 sealed interface CsvExportResult {
     data class Success(val metricCount: Int, val measurementCount: Int) : CsvExportResult
 

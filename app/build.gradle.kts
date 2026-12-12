@@ -96,6 +96,8 @@ android {
     lint {
         // local.properties holds a Windows SDK path; the check misreads its escaped drive colon.
         disable += "PropertyEscape"
+        // WebDAV endpoints are user-entered, so plaintext LAN addresses cannot be scoped to fixed domains.
+        disable += "InsecureBaseConfiguration"
     }
 }
 
@@ -119,6 +121,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)

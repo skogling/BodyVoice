@@ -18,6 +18,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import com.liangji.bodymeasure.core.designsystem.BodyMeasureTheme
@@ -32,6 +34,7 @@ internal fun SoftTextField(
     isError: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
     imeAction: ImeAction = ImeAction.Done,
+    password: Boolean = false,
     onImeAction: (() -> Unit)? = null,
 ) {
     val colors = BodyMeasureTheme.colors
@@ -63,6 +66,7 @@ internal fun SoftTextField(
                 textStyle = MaterialTheme.typography.titleMedium.copy(color = colors.ink),
                 singleLine = true,
                 cursorBrush = SolidColor(colors.clay),
+                visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = keyboardType,
                     imeAction = imeAction,

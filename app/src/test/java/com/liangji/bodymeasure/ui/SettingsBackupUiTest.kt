@@ -16,6 +16,7 @@ import com.liangji.bodymeasure.ui.settings.BackupTask
 import com.liangji.bodymeasure.ui.settings.BackupUiState
 import com.liangji.bodymeasure.ui.settings.PendingImport
 import com.liangji.bodymeasure.ui.settings.SettingsContent
+import com.liangji.bodymeasure.ui.settings.SyncUiState
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -139,6 +140,7 @@ class SettingsBackupUiTest {
 
     private fun setSettings(
         backup: BackupUiState,
+        sync: SyncUiState = SyncUiState(),
         onConfirmImport: (ImportMode) -> Unit = {},
         onCancelImport: () -> Unit = {},
         onDismissNotice: () -> Unit = {},
@@ -150,6 +152,7 @@ class SettingsBackupUiTest {
                         themeMode = ThemeMode.SYSTEM,
                         archivedCount = 0,
                         backup = backup,
+                        sync = sync,
                         onSelectTheme = {},
                         onOpenArchive = {},
                         onExportBackup = {},
@@ -158,6 +161,10 @@ class SettingsBackupUiTest {
                         onConfirmImport = onConfirmImport,
                         onCancelImport = onCancelImport,
                         onDismissNotice = onDismissNotice,
+                        onToggleSync = {},
+                        onSaveSyncConfig = { _, _, _, _ -> },
+                        onPullNow = {},
+                        onPushNow = {},
                         onBack = {},
                     )
                 }

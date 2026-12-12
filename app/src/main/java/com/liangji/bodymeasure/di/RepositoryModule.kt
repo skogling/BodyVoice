@@ -6,10 +6,14 @@ import com.liangji.bodymeasure.data.local.datastore.DeviceIdStore
 import com.liangji.bodymeasure.data.repository.DataStoreSettingsRepository
 import com.liangji.bodymeasure.data.repository.RoomMeasurementRepository
 import com.liangji.bodymeasure.data.repository.RoomMetricRepository
+import com.liangji.bodymeasure.data.sync.DefaultSyncEngine
+import com.liangji.bodymeasure.data.sync.HttpWebDavGateway
 import com.liangji.bodymeasure.domain.repository.BackupRepository
 import com.liangji.bodymeasure.domain.repository.MeasurementRepository
 import com.liangji.bodymeasure.domain.repository.MetricRepository
 import com.liangji.bodymeasure.domain.repository.SettingsRepository
+import com.liangji.bodymeasure.domain.sync.SyncEngine
+import com.liangji.bodymeasure.domain.sync.WebDavGateway
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -38,4 +42,12 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindDeviceIdProvider(impl: DeviceIdStore): DeviceIdProvider
+
+    @Binds
+    @Singleton
+    abstract fun bindWebDavGateway(impl: HttpWebDavGateway): WebDavGateway
+
+    @Binds
+    @Singleton
+    abstract fun bindSyncEngine(impl: DefaultSyncEngine): SyncEngine
 }

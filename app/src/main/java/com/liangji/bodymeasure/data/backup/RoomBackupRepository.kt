@@ -15,6 +15,7 @@ import com.liangji.bodymeasure.data.local.entity.MeasurementEntity
 import com.liangji.bodymeasure.data.local.entity.MetricEntity
 import com.liangji.bodymeasure.data.local.entity.toDomain
 import com.liangji.bodymeasure.data.local.entity.toEntity
+import com.liangji.bodymeasure.domain.backup.BackupBuildResult
 import com.liangji.bodymeasure.domain.backup.BackupCodec
 import com.liangji.bodymeasure.domain.backup.BackupDecodeResult
 import com.liangji.bodymeasure.domain.backup.BackupExportResult
@@ -53,7 +54,17 @@ class RoomBackupRepository @Inject constructor(
     private val formulaHistoryDao: FormulaHistoryDao,
     private val clock: AppClock,
 ) : BackupRepository {
-    override suspend fun exportBackup(uri: String): BackupExportResult = try {
+    override suspend fun exportBackup(uri: String): BackupExportResult = when (val built = buildBackup()) {
+        is BackupBuildResult.Failure -> BackupExportResult.Failure(built.message)
+        is BackupBuildResult.Success -> try {
+            writeText(uri, built.text)
+            BackupExportResult.Success(built.summary)
+        } catch (_: Exception) {
+            BackupExportResult.Failure("备份没有写入成功，请换一个位置再试。")
+        }
+    }
+
+    override suspend fun buildBackup(): BackupBuildResult = try {
         val metrics = metricDao.getAll().map(MetricEntity::toDomain)
         val metricIds = metrics.mapTo(HashSet()) { it.id }
         val measurements = measurementDao.getAllActive()
@@ -69,10 +80,9 @@ class RoomBackupRepository @Inject constructor(
             measurements = measurements,
             formulaHistory = history,
         )
-        writeText(uri, BackupCodec.encode(payload))
-        BackupExportResult.Success(payload.summary)
+        BackupBuildResult.Success(BackupCodec.encode(payload), payload.summary)
     } catch (_: Exception) {
-        BackupExportResult.Failure("备份没有写入成功，请换一个位置再试。")
+        BackupBuildResult.Failure("备份内容没有生成成功，请稍后再试。")
     }
 
     override suspend fun exportCsv(uri: String): CsvExportResult = try {
@@ -95,10 +105,18 @@ class RoomBackupRepository @Inject constructor(
         is LoadResult.Success -> BackupPreviewResult.Success(loaded.payload.summary)
     }
 
-    override suspend fun importBackup(uri: String, mode: ImportMode): BackupImportResult {
-        val payload = when (val loaded = load(uri)) {
-            is LoadResult.Failure -> return BackupImportResult.Failure(loaded.message)
-            is LoadResult.Success -> loaded.payload
+    override suspend fun importBackup(uri: String, mode: ImportMode): BackupImportResult = try {
+        importBackupText(readText(uri), mode)
+    } catch (_: FileTooLargeException) {
+        BackupImportResult.Failure("备份文件太大，无法导入。")
+    } catch (_: Exception) {
+        BackupImportResult.Failure("无法读取这个文件，请重新选择。")
+    }
+
+    override suspend fun importBackupText(text: String, mode: ImportMode): BackupImportResult {
+        val payload = when (val decoded = BackupCodec.decode(text.removePrefix(Char(0xFEFF).toString()))) {
+            is BackupDecodeResult.Failure -> return BackupImportResult.Failure(decoded.message)
+            is BackupDecodeResult.Success -> decoded.payload
         }
         return try {
             when (mode) {

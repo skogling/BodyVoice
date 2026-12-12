@@ -48,6 +48,7 @@ import com.liangji.bodymeasure.ui.metrics.MetricsContent
 import com.liangji.bodymeasure.ui.metrics.metricDetailState
 import com.liangji.bodymeasure.ui.settings.BackupUiState
 import com.liangji.bodymeasure.ui.settings.SettingsContent
+import com.liangji.bodymeasure.ui.settings.SyncUiState
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.LocalDate
 import kotlin.math.sin
@@ -365,11 +366,13 @@ class ScreenScreenshotTest {
         themeMode: ThemeMode = ThemeMode.SYSTEM,
         archivedCount: Int = 2,
         backup: BackupUiState = BackupUiState(),
+        sync: SyncUiState = SyncUiState(),
     ) {
         SettingsContent(
             themeMode = themeMode,
             archivedCount = archivedCount,
             backup = backup,
+            sync = sync,
             onSelectTheme = {},
             onOpenArchive = {},
             onExportBackup = {},
@@ -378,6 +381,10 @@ class ScreenScreenshotTest {
             onConfirmImport = {},
             onCancelImport = {},
             onDismissNotice = {},
+            onToggleSync = {},
+            onSaveSyncConfig = { _, _, _, _ -> },
+            onPullNow = {},
+            onPushNow = {},
             onBack = {},
         )
     }

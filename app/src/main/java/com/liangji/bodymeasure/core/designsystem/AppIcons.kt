@@ -318,6 +318,31 @@ object AppIcons {
         }
     }
 
+    val Cloud: ImageVector by lazy {
+        icon("Cloud") {
+            strokePath {
+                moveTo(7f, 18f)
+                curveTo(4.8f, 18f, 3f, 16.2f, 3f, 14f)
+                curveTo(3f, 12.1f, 4.4f, 10.5f, 6.2f, 10.1f)
+                curveTo(6.9f, 7.2f, 9.4f, 5f, 12.4f, 5f)
+                curveTo(15.5f, 5f, 18.1f, 7.2f, 18.8f, 10.1f)
+                curveTo(20.6f, 10.6f, 21.6f, 12.1f, 21.6f, 14f)
+                curveTo(21.6f, 16.2f, 19.8f, 18f, 17.6f, 18f)
+                lineTo(7f, 18f)
+                close()
+            }
+            strokePath {
+                moveTo(12.3f, 15.5f)
+                lineTo(12.3f, 9.5f)
+            }
+            strokePath {
+                moveTo(9.8f, 12f)
+                lineTo(12.3f, 9.4f)
+                lineTo(14.8f, 12f)
+            }
+        }
+    }
+
     val Heart: ImageVector by lazy {
         icon("Heart") {
             strokePath {
